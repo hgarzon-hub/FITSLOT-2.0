@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "44061960290",
+    "project_id": "fitslot-app-d13aa",
+    "storage_bucket": "fitslot-app-d13aa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:44061960290:android:b48028cfeb45a0983b893b",
+        "android_client_info": {
+          "package_name": "com.example.itme321_fitslot_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "44061960290-noiccdq6mfjlcutlggdok0gfbkvrh4id.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.itme321_fitslot_app",
+            "certificate_hash": "c12b86f90371e421c99a74c41f812c917070402a"
+          }
+        },
+        {
+          "client_id": "44061960290-307lrs2nu4a128t0ov150c2ijbknlt4v.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDCErpKGUatGsux_58Pf88xH244QB_FWCo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "44061960290-307lrs2nu4a128t0ov150c2ijbknlt4v.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
