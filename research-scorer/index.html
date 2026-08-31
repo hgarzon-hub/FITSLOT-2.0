@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHS Research — Contribution Scorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Senior High School Research</p>
+        <h1>Group Contribution Scorer</h1>
+        <p class="subtitle">Track and score each member's contribution to your research project using a clear, fair rubric.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="card" id="group-section">
+        <div class="card-header">
+          <h2>Group Information</h2>
+        </div>
+        <div class="form-grid">
+          <label>
+            Group Name
+            <input type="text" id="group-name" placeholder="e.g., Team Innovate">
+          </label>
+          <label>
+            Research Title
+            <input type="text" id="research-title" placeholder="e.g., Effects of Compost on Plant Growth">
+          </label>
+          <label>
+            Research Adviser
+            <input type="text" id="adviser-name" placeholder="e.g., Ms. Santos">
+          </label>
+          <label>
+            School Year
+            <input type="text" id="school-year" placeholder="e.g., 2025–2026">
+          </label>
+        </div>
+      </section>
+
+      <section class="card" id="members-section">
+        <div class="card-header">
+          <h2>Group Members</h2>
+          <button type="button" class="btn btn-primary" id="add-member-btn">+ Add Member</button>
+        </div>
+        <p class="hint">Add all members who will be scored. You need at least one member to begin scoring.</p>
+        <ul class="member-list" id="member-list"></ul>
+        <p class="empty-state" id="members-empty">No members yet. Click "Add Member" to get started.</p>
+      </section>
+
+      <section class="card" id="rubric-section">
+        <div class="card-header">
+          <h2>Scoring Rubric</h2>
+          <button type="button" class="btn btn-secondary" id="reset-rubric-btn">Reset to Default</button>
+        </div>
+        <p class="hint">Each criterion has a maximum score. Adjust names and weights to match your teacher's rubric.</p>
+        <div class="rubric-table-wrap">
+          <table class="rubric-table" id="rubric-table">
+            <thead>
+              <tr>
+                <th>Criterion</th>
+                <th>Max Points</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="rubric-body"></tbody>
+            <tfoot>
+              <tr>
+                <td><strong>Total</strong></td>
+                <td id="rubric-total">100</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="add-criterion-btn">+ Add Criterion</button>
+      </section>
+
+      <section class="card" id="scoring-section">
+        <div class="card-header">
+          <h2>Score Members</h2>
+        </div>
+        <p class="hint">Enter each member's score per criterion. Scores cannot exceed the maximum for each criterion.</p>
+        <div class="scoring-table-wrap" id="scoring-wrap">
+          <p class="empty-state" id="scoring-empty">Add members and rubric criteria to start scoring.</p>
+          <table class="scoring-table hidden" id="scoring-table">
+            <thead id="scoring-head"></thead>
+            <tbody id="scoring-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="results-section">
+        <div class="card-header">
+          <h2>Results & Rankings</h2>
+          <div class="header-actions">
+            <button type="button" class="btn btn-secondary" id="print-btn">Print Report</button>
+            <button type="button" class="btn btn-danger-outline" id="reset-all-btn">Reset All Data</button>
+          </div>
+        </div>
+        <div class="results-summary" id="results-summary"></div>
+        <div class="results-table-wrap">
+          <table class="results-table" id="results-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Member</th>
+                <th>Total Score</th>
+                <th>Percentage</th>
+                <th>Equivalent Grade</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="results-empty">Results will appear here once members are scored.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Data is saved automatically in your browser. Clear your browser data to remove saved scores.</p>
+    </footer>
+  </div>
+
+  <dialog id="member-dialog">
+    <form id="member-form">
+      <h3 id="member-dialog-title">Add Member</h3>
+      <label>
+        Full Name
+        <input type="text" id="member-name-input" required placeholder="e.g., Juan Dela Cruz">
+      </label>
+      <label>
+        Role (optional)
+        <input type="text" id="member-role-input" placeholder="e.g., Leader, Writer, Encoder">
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" id="member-cancel-btn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="member-save-btn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
